@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Web build output
+dist/
+*.local
+
+# Android signing keys & compiled artifacts
+android/*.keystore
+android/*.jks
+android/*.dex
+android/*.apk
+android/*.aab
+android/build/
+android/.gradle/
+android/local.properties
+
+# Editor & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+npm-debug.log*
