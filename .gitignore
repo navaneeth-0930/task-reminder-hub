@@ -6,14 +6,18 @@ dist/
 *.local
 
 # Android signing keys & compiled artifacts
-android/*.keystore
-android/*.jks
-android/*.dex
-android/*.apk
-android/*.aab
+*.keystore
+*.jks
+*.dex
+*.apk
+*.aab
 android/build/
+android/app/build/
+android/app/release/
 android/.gradle/
 android/local.properties
+android/.idea/
+android/*.iml
 
 # Editor & OS files
 .vscode/
