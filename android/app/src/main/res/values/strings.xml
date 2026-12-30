@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Task Hub</string>
+    <string name="notification_channel_name">Reminders</string>
+    <string name="notification_channel_description">Scheduled task and checklist reminders</string>
+    <string name="notification_default_body">Task reminder</string>
+    <string name="toast_invalid_date">Invalid reminder date</string>
+    <string name="toast_no_calendar_app">No calendar app found</string>
+</resources>
