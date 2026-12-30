@@ -10,20 +10,27 @@ public class Alarm extends BroadcastReceiver {
   static long step(String f){return f.equals("Daily")?86400000L:f.equals("Weekly")?604800000L:0;}
   static void schedule(Context c){
     AlarmManager am=(AlarmManager)c.getSystemService(Context.ALARM_SERVICE);
+    if(am==null)return;
     for(int i=0;i<200;i++)am.cancel(pi(c,i));
     try{JSONArray a=new JSONArray(prefs(c).getString("list","[]"));
       long now=System.currentTimeMillis();
-      for(int i=0;i<a.length()&&i<200;i++){JSONObject o=a.getJSONObject(i);
-        long at=o.getLong("at"),s=step(o.getString("freq"));
-        if(at<=now){if(s==0)continue;at+=((now-at)/s+1)*s;}
-        try{am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP,at,pi(c,i));}
-        catch(SecurityException e){am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP,at,pi(c,i));}
+      for(int i=0;i<a.length()&&i<200;i++){
+        try{
+          JSONObject o=a.getJSONObject(i);
+          if(o.isNull("at"))continue;
+          long at=o.getLong("at"),s=step(o.optString("freq","Once"));
+          if(at<=now){if(s==0)continue;at+=((now-at)/s+1)*s;}
+          try{am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP,at,pi(c,i));}
+          catch(SecurityException e){am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP,at,pi(c,i));}
+        }catch(JSONException ignored){}
       }
     }catch(JSONException e){}
   }
   static void show(Context c,int id,String title){
     NotificationManager nm=(NotificationManager)c.getSystemService(Context.NOTIFICATION_SERVICE);
-    Notification.Builder b=new Notification.Builder(c).setSmallIcon(R.drawable.icon).setContentTitle(title)
+    if(nm==null)return;
+    String safeTitle=(title!=null&&!title.isEmpty())?title:"Task reminder";
+    Notification.Builder b=new Notification.Builder(c).setSmallIcon(R.drawable.icon).setContentTitle(safeTitle)
       .setContentText("Task reminder").setAutoCancel(true).setDefaults(Notification.DEFAULT_ALL)
       .setContentIntent(PendingIntent.getActivity(c,0,new Intent(c,Main.class),0x04000000));
     if(Build.VERSION.SDK_INT>=26)try{
@@ -36,7 +43,10 @@ public class Alarm extends BroadcastReceiver {
   }
   public void onReceive(Context c,Intent in){
     int i=in.getIntExtra("i",0);
-    try{show(c,i,new JSONArray(prefs(c).getString("list","[]")).getJSONObject(i).getString("title"));}catch(JSONException e){}
+    try{
+      JSONArray a=new JSONArray(prefs(c).getString("list","[]"));
+      if(i>=0&&i<a.length())show(c,i,a.getJSONObject(i).optString("title","Task reminder"));
+    }catch(JSONException e){}
     schedule(c);
   }
 }
