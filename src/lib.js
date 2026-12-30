@@ -16,7 +16,8 @@ export async function notify(title,body,tag){
  r?r.showNotification(title,o):new Notification(title,o);return true}
 export function downloadIcs(t){
  const at=t.remind||t.date;if(!at)return false
- if(window.Android){window.Android.addEvent(t.title,t.program+' | Co-lead: '+t.co,String(new Date(at).getTime()),t.freq);return true}
+ const ts=new Date(at).getTime();if(Number.isNaN(ts))return false
+ if(window.Android){window.Android.addEvent(t.title,t.program+' | Co-lead: '+t.co,String(ts),t.freq);return true}
  const f=s=>s.replace(/[-:]/g,'').slice(0,13)+'00'
  const esc=s=>s.replace(/[\\;,]/g,'\\$&').replace(/\n/g,'\\n')
  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//TaskHub//EN','BEGIN:VEVENT',`UID:${t.id}@taskhub`,
@@ -24,4 +25,5 @@ export function downloadIcs(t){
  `DESCRIPTION:${esc(t.program+' | Co-lead: '+t.co+'\n'+t.items.map(i=>'- '+i.text).join('\n'))}`,
  t.freq!=='Once'&&`RRULE:FREQ=${t.freq.toUpperCase()}`,
  'BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${esc(t.title)}`,'TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].filter(Boolean)
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([L.join('\r\n')],{type:'text/calendar'}));a.download='task-reminder.ics';a.click();return true}
+ const url=URL.createObjectURL(new Blob([L.join('\r\n')],{type:'text/calendar'}))
+ const a=document.createElement('a');a.href=url;a.download='task-reminder.ics';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);return true}

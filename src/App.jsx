@@ -15,8 +15,8 @@ export default function App(){
  const [prompt,setPrompt]=useState(null)
  useEffect(()=>save('hub.tasks',tasks),[tasks])
  useEffect(()=>{const h=e=>{e.preventDefault();setPrompt(e)};addEventListener('beforeinstallprompt',h);return()=>removeEventListener('beforeinstallprompt',h)},[])
- useEffect(()=>{window.Android?.sync(JSON.stringify(tasks.filter(t=>t.remind&&t.status!=='Done').map(t=>({title:t.title,at:new Date(t.remind).getTime(),freq:t.freq}))))},[tasks])
- useEffect(()=>{window.onPerm=()=>setPerm(window.Android.enabled()?'granted':'denied')},[])
+ useEffect(()=>{const list=tasks.filter(t=>t.remind&&t.status!=='Done').map(t=>({title:t.title,at:new Date(t.remind).getTime(),freq:t.freq})).filter(x=>!Number.isNaN(x.at));window.Android?.sync(JSON.stringify(list))},[tasks])
+ useEffect(()=>{window.onPerm=()=>setPerm(window.Android?.enabled()?'granted':'denied');return()=>{delete window.onPerm}},[])
  // Fires due reminders while the app is running; missed ones fire on next open.
  useEffect(()=>{const tick=async()=>{const now=Date.now()
    for(const t of tasks){
