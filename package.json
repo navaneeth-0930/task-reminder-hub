@@ -1,1 +1,25 @@
-{"name":"task-hub","private":true,"type":"module","scripts":{"dev":"vite","build":"vite build","preview":"vite preview"},"dependencies":{"lucide-react":"^1.97.0","react":"^19.3.1","react-dom":"^19.3.1"},"devDependencies":{"@tailwindcss/vite":"^4.3.5","@vitejs/plugin-react":"^6.4.0","tailwindcss":"^4.3.5","vite":"^8.4.6","vite-plugin-singlefile":"^2.3.4"}}
+{
+  "name": "task-reminder-hub",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Hybrid Android & PWA task and reminder manager with native exact-alarm notifications, calendar sync, and team checklists.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:android-assets": "vite build && node scripts/sync-android-assets.mjs",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "lucide-react": "^1.97.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^6.4.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.6",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}
